@@ -51,8 +51,6 @@ Rest Planner does the whole calculation from three inputs: **airport code, arriv
   </tr>
 </table>
 
-> The app's interface is in Turkish. *Gündüz* = daylight, *Gece* = night, *Yatı* = layover.
-
 ## ✨ Features
 
 - 🔎 **Airport lookup** for 9,000+ airports by IATA code (`IST`, `JFK`, `NRT`, …)
@@ -72,7 +70,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open http://localhost:8501, type an airport code, enter your roster times in UTC and press **Hesapla** (Calculate).
+Open http://localhost:8501, type an airport code, enter your roster times in UTC and press **Calculate**.
 
 Prefer not to install anything? Open the repo in **GitHub Codespaces**: the dev container installs everything and starts the app.
 
