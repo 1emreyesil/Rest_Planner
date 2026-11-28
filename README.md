@@ -29,7 +29,13 @@ Before every layover, crew end up doing the same mental math, often right after 
 
 That is slow and easy to get wrong when you are tired. Get it wrong and you plan a nap that lands on the only daylight hours of the trip, or a sightseeing day that happens in the dark.
 
-Rest Planner does the whole calculation from three inputs: **airport code, arrival (UTC) and departure (UTC)**. It started as a small tool for a cabin crew member close to me and grew into something any crew member can use.
+Rest Planner does the whole calculation from three inputs: **airport code, arrival (UTC) and departure (UTC)**.
+
+### ❤️ Who it's for
+
+This is a small side project I built first and foremost for my girlfriend, who works as cabin crew, and for everyone like her who works under tough conditions: early check-ins, overnight flights, constant time-zone changes and body clocks that never quite settle.
+
+If it saves a tired crew member a few minutes of mental math, or helps them catch a bit more sleep or sunlight on a layover, it has done its job.
 
 ## 📸 What it looks like
 
