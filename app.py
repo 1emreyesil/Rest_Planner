@@ -10,7 +10,7 @@ import streamlit as st
 
 from rest_planner import find_airport, format_duration, load_airports, plan_stay
 
-st.set_page_config(page_title="Rest Planner – Yatı Süresi", page_icon="🛬")
+st.set_page_config(page_title="Rest Planner – Layover Calculator", page_icon="🛬")
 
 
 @st.cache_data
@@ -20,32 +20,32 @@ def airports() -> pd.DataFrame:
 
 st.title("🛬 Rest Planner")
 st.caption(
-    "Varış ve dönüş saatlerini **UTC (GMT+0)** olarak gir; yatı süreni, "
-    "yerel saatleri ve bunun ne kadarının gündüz / gece olduğunu hesaplayalım."
+    "Enter your arrival and departure times in **UTC (GMT+0)** to see your layover "
+    "in local time and how much of it falls in daylight and at night."
 )
 
-code = st.text_input("Havalimanı IATA kodu", placeholder="örn. JFK, NRT, CDG", max_chars=3)
+code = st.text_input("Airport IATA code", placeholder="e.g. JFK, NRT, CDG", max_chars=3)
 airport = find_airport(airports(), code) if code else None
 
 if code and airport is None:
-    st.error(f"“{code.upper()}” için havalimanı bulunamadı. Geçerli bir 3 harfli IATA kodu gir.")
+    st.error(f"No airport found for “{code.upper()}”. Please enter a valid 3-letter IATA code.")
 
 if airport:
     location = ", ".join(p for p in (airport.city, airport.country) if p)
-    st.success(f"**{airport.name}** — {location}  \nSaat dilimi: `{airport.timezone_name}`")
+    st.success(f"**{airport.name}** — {location}  \nTimezone: `{airport.timezone_name}`")
 
     today = datetime.now(timezone.utc).date()
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("**Varış (UTC)**")
-        arr_date = st.date_input("Tarih", value=today, key="arr_date")
-        arr_time = st.time_input("Saat", value=time(12, 0), step=300, key="arr_time")
+        st.markdown("**Arrival (UTC)**")
+        arr_date = st.date_input("Date", value=today, key="arr_date")
+        arr_time = st.time_input("Time", value=time(12, 0), step=300, key="arr_time")
     with col2:
-        st.markdown("**Dönüş (UTC)**")
-        dep_date = st.date_input("Tarih", value=today, key="dep_date")
-        dep_time = st.time_input("Saat", value=time(23, 0), step=300, key="dep_time")
+        st.markdown("**Departure (UTC)**")
+        dep_date = st.date_input("Date", value=today, key="dep_date")
+        dep_time = st.time_input("Time", value=time(23, 0), step=300, key="dep_time")
 
-    if st.button("Hesapla ✈️", type="primary"):
+    if st.button("Calculate ✈️", type="primary"):
         arrival = datetime.combine(arr_date, arr_time, tzinfo=timezone.utc)
         departure = datetime.combine(dep_date, dep_time, tzinfo=timezone.utc)
         try:
@@ -55,27 +55,27 @@ if airport:
             st.stop()
 
         fmt = "%d %b %H:%M"
-        st.subheader("Sonuç")
+        st.subheader("Result")
         m1, m2, m3 = st.columns(3)
-        m1.metric("Toplam yatı", format_duration(stay.total))
-        m2.metric("☀️ Gündüz", format_duration(stay.daylight))
-        m3.metric("🌙 Gece", format_duration(stay.night))
+        m1.metric("Total layover", format_duration(stay.total))
+        m2.metric("☀️ Daylight", format_duration(stay.daylight))
+        m3.metric("🌙 Night", format_duration(stay.night))
 
         st.write(
-            f"Yerel varış: **{stay.arrival_local.strftime(fmt)}** · "
-            f"Yerel dönüş: **{stay.departure_local.strftime(fmt)}**"
+            f"Local arrival: **{stay.arrival_local.strftime(fmt)}** · "
+            f"Local departure: **{stay.departure_local.strftime(fmt)}**"
         )
 
         rows = [
             {
-                "Gün": d.day.strftime("%a %d %b"),
-                "Gün doğumu": d.sunrise.strftime("%H:%M") if d.sunrise else "—",
-                "Gün batımı": d.sunset.strftime("%H:%M") if d.sunset else "—",
-                "Gündüz": format_duration(d.daylight),
-                "Gece": format_duration(d.night),
+                "Day": d.day.strftime("%a %d %b"),
+                "Sunrise": d.sunrise.strftime("%H:%M") if d.sunrise else "—",
+                "Sunset": d.sunset.strftime("%H:%M") if d.sunset else "—",
+                "Daylight": format_duration(d.daylight),
+                "Night": format_duration(d.night),
             }
             for d in stay.days
         ]
-        st.markdown("**Günlük döküm** (yerel saat)")
+        st.markdown("**Day-by-day breakdown** (local time)")
         st.dataframe(pd.DataFrame(rows), hide_index=True)
-        st.caption("İyi dinlenmeler! 💤")
+        st.caption("Have a good rest! 💤")

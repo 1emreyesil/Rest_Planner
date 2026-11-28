@@ -64,4 +64,4 @@ def test_departure_before_arrival_raises(airports):
 
 
 def test_format_duration():
-    assert format_duration(timedelta(hours=26, minutes=5)) == "26 sa 05 dk"
+    assert format_duration(timedelta(hours=26, minutes=5)) == "26 h 05 min"

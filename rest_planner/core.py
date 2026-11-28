@@ -104,7 +104,7 @@ def plan_stay(airport: Airport, arrival_utc: datetime, departure_utc: datetime) 
     if departure_utc.tzinfo is None:
         departure_utc = departure_utc.replace(tzinfo=timezone.utc)
     if departure_utc <= arrival_utc:
-        raise ValueError("Dönüş zamanı varış zamanından sonra olmalı.")
+        raise ValueError("Departure must be after arrival.")
 
     tz_name = airport.timezone_name
     tz = ZoneInfo(tz_name)
@@ -146,4 +146,4 @@ def plan_stay(airport: Airport, arrival_utc: datetime, departure_utc: datetime) 
 def format_duration(td: timedelta) -> str:
     minutes = round(td.total_seconds() / 60)
     hours, minutes = divmod(minutes, 60)
-    return f"{hours} sa {minutes:02d} dk"
+    return f"{hours} h {minutes:02d} min"
