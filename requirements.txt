@@ -1,0 +1,5 @@
+streamlit>=1.30
+pandas
+timezonefinder
+astral>=3.0
+tzdata
