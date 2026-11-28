@@ -15,7 +15,7 @@
 
 ---
 
-## 💡 Why this exists
+##  Why this exists
 
 Cabin crew rosters are published in **UTC**, but your body, the hotel and the sun all run on **local time**.
 
@@ -31,13 +31,13 @@ That is slow and easy to get wrong when you are tired. Get it wrong and you plan
 
 Rest Planner does the whole calculation from three inputs: **airport code, arrival (UTC) and departure (UTC)**.
 
-### ❤️ Who it's for
+###  Who it's for
 
 This is a small side project I built first and foremost for my girlfriend, who works as cabin crew, and for everyone like her who works under tough conditions: early check-ins, overnight flights, constant time-zone changes and body clocks that never quite settle.
 
 If it saves a tired crew member a few minutes of mental math, or helps them catch a bit more sleep or sunlight on a layover, it has done its job.
 
-## 📸 What it looks like
+##  What it looks like
 
 <table>
   <tr>
@@ -57,16 +57,16 @@ If it saves a tired crew member a few minutes of mental math, or helps them catc
   </tr>
 </table>
 
-## ✨ Features
+##  Features
 
-- 🔎 **Airport lookup** for 9,000+ airports by IATA code (`IST`, `JFK`, `NRT`, …)
-- 🕓 **Automatic timezone** from the airport's coordinates, with daylight-saving time handled
-- ☀️ **Daylight / 🌙 night split** for the whole stay, based on real sunrise and sunset times
-- 📅 **Day-by-day breakdown** in local time
-- 🧭 **Edge cases covered**: midnight sun, polar night, stays that cross midnight or a DST change
-- ✅ **Tested**: the calculation logic is separate from the UI and covered by unit tests
+- **Airport lookup** for 9,000+ airports by IATA code (`IST`, `JFK`, `NRT`, …)
+- **Automatic timezone** from the airport's coordinates, with daylight-saving time handled
+- **Daylight /  night split** for the whole stay, based on real sunrise and sunset times
+- **Day-by-day breakdown** in local time
+- **Edge cases covered**: midnight sun, polar night, stays that cross midnight or a DST change
+- **Tested**: the calculation logic is separate from the UI and covered by unit tests
 
-## 🚀 Quick start
+##  Quick start
 
 ```bash
 git clone https://github.com/1emreyesil/Rest_Planner.git
@@ -80,7 +80,7 @@ Open http://localhost:8501, type an airport code, enter your roster times in UTC
 
 Prefer not to install anything? Open the repo in **GitHub Codespaces**: the dev container installs everything and starts the app.
 
-## ⚙️ How it works
+##  How it works
 
 ```
 IATA code ──► airports.csv ──► latitude / longitude
@@ -94,7 +94,7 @@ IATA code ──► airports.csv ──► latitude / longitude
 
 For each local calendar day the stay touches, the app intersects the stay with that day's sunrise-to-sunset window. Daylight is the sum of those overlaps, and night is the rest. When the sun never rises or never sets, the day counts as fully dark or fully light.
 
-## 🗂️ Project structure
+##  Project structure
 
 ```
 .
@@ -110,7 +110,7 @@ For each local calendar day the stay touches, the app intersects the stay with t
 └── docs/screenshots/       # Images used in this README
 ```
 
-## 🧪 Running the tests
+##  Running the tests
 
 ```bash
 pip install -r requirements-dev.txt
@@ -119,7 +119,7 @@ pytest
 
 Tests also run automatically on every push and pull request via GitHub Actions.
 
-## 🔄 Updating the airport data
+##  Updating the airport data
 
 `data/airports.csv` is generated from the [airport-codes dataset](https://datahub.io/core/airport-codes), which is based on [OurAirports](https://ourairports.com/data/). To refresh it, download the full CSV and run:
 
@@ -127,11 +127,11 @@ Tests also run automatically on every push and pull request via GitHub Actions.
 python scripts/build_airports.py airport-codes.csv data/airports.csv
 ```
 
-## 🛠️ Tech stack
+##  Tech stack
 
 [Streamlit](https://streamlit.io) · [pandas](https://pandas.pydata.org) · [timezonefinder](https://github.com/jannikmi/timezonefinder) · [Astral](https://github.com/sffjunkie/astral)
 
-## ⚠️ Limitations
+##  Limitations
 
 - Times are entered in **UTC**. Use the UTC/GMT times from your roster, not local times.
 - "Daylight" means sunrise to sunset. Twilight counts as night.
