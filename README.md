@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛬 Rest Planner
+#  Rest Planner
 
 **Figure out how much of your layover is daylight and how much is night, in local time, in seconds.**
 
